@@ -31,7 +31,7 @@ sns.set_style("white")
 
 datasets = {
     "MNIST PCA": [
-        "../results/mnist_pca",
+        "../../results/paper/original_study/mnist_pca",
         "mnist_3-5_",
         "d_GridSearchCV-best-hyperparams-results.csv",
         "number of features",

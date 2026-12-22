@@ -21,10 +21,10 @@ def main() -> None:
     ]
 
     experiment_paths = [
-        "../../results/mnist_pca-",
-        "../../results/linearly-separable",
-        "../../results/hidden_manifold",
-        "../../results/two_curves_diff",
+        "../../../results/paper/original_study/mnist_pca-",
+        "../../../results/paper/original_study/linearly_separable",
+        "../../../results/paper/original_study/hidden_manifold",
+        "../../../results/paper/original_study/two_curves_diff",
     ]
 
     dataset_fnames = [

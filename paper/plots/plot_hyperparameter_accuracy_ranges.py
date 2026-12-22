@@ -31,42 +31,42 @@ sns.set_style("white")
 
 datasets = {
     "MNIST PCA": [
-        "../results/mnist_pca",
+        "../../results/paper/original_study/mnist_pca",
         "mnist_3-5_",
         "d_GridSearchCV-best-hyperparams-results.csv",
     ],
     "MNIST PCA-": [
-        "../results/mnist_pca-",
+        "../../results/paper/original_study/mnist_pca-",
         "mnist_3-5_",
         "d-250_GridSearchCV-best-hyperparams-results.csv",
     ],
     "LINEARLY SEPARABLE": [
-        "../results/linearly_separable",
+        "../../results/paper/original_study/linearly_separable",
         "linearly_separable_",
         "d_GridSearchCV-best-hyperparams-results.csv",
     ],
     "HIDDEN MANIFOLD": [
-        "../results/hidden_manifold",
+        "../../results/paper/original_study/hidden_manifold",
         "hidden_manifold-6manifold-",
         "d_GridSearchCV-best-hyperparams-results.csv",
     ],
     "HIDDEN MANIFOLD DIFF": [
-        "../results/hidden_manifold_diff",
+        "../../results/paper/original_study/hidden_manifold_diff",
         "hidden_manifold-10d-",
         "manifold_GridSearchCV-best-hyperparams-results.csv",
     ],
     "TWO CURVES": [
-        "../results/two_curves_diff",
+        "../../results/paper/original_study/two_curves_diff",
         "two_curves-5degree-0.1offset-",
         "d_GridSearchCV-best-hyperparams-results.csv",
     ],
     "TWO CURVES DIFF": [
-        "../results/two_curves_diff",
+        "../../results/paper/original_study/two_curves_diff",
         "two_curves-10d-",
         "degree_GridSearchCV-best-hyperparams-results.csv",
     ],
     "HYPERPLANES DIFF": [
-        "../results/hyperplanes_diff",
+        "../../results/paper/original_study/hyperplanes_diff",
         "hyperplanes-10d-from3d-",
         "n_GridSearchCV-best-hyperparams-results.csv",
     ],

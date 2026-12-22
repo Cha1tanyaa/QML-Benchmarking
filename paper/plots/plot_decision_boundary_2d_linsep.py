@@ -58,7 +58,7 @@ fig, ((ax1, ax2), (ax3, ax4)) = plt.subplots(2, 2, sharex=True, sharey=True)
 for ax, model in zip([ax1, ax2, ax3, ax4], models_to_plot):
 
     clf_name = model.__name__
-    hyperparams_path = f"../results/linearly_separable/{clf_name}/{clf_name}_linearly_separable_2d_GridSearchCV-best-hyperparams.csv"
+    hyperparams_path = f"../../results/paper/original_study/linearly_separable/{clf_name}/{clf_name}_linearly_separable_2d_GridSearchCV-best-hyperparams.csv"
     best_hyperparams = csv_to_dict(hyperparams_path)
     clf = model(**best_hyperparams)
     clf.fit(X_train, y_train)

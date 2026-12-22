@@ -59,28 +59,28 @@ def alignment(gram1, gram2):
 datasets = {
     "mnist_pca": [
         "datasets-for-plots/mnist_pca-/",
-        "../results/mnist_pca-",
+        "../../results/paper/original_study/mnist_pca-",
         "mnist_3-5_",
         "d-250",
         "MNIST PCA-",
     ],
     "linearly-separable": [
         "datasets-for-plots/linearly_separable/",
-        "../results/linearly_separable",
+        "../../results/paper/original_study/linearly_separable",
         "linearly_separable_",
         "d",
         "LINEARLY SEPARABLE",
     ],
     "hmm": [
         "datasets-for-plots/hidden_manifold_model/",
-        "../results/hidden_manifold",
+        "../../results/paper/original_study/hidden_manifold",
         "hidden_manifold-6manifold-",
         "d",
         "HIDDEN MANIFOLD",
     ],
     "two-curves": [
         "datasets-for-plots/two_curves/",
-        "../results/two_curves",
+        "../../results/paper/original_study/two_curves",
         "two_curves-5degree-0.1offset-",
         "d",
         "TWO CURVES",
