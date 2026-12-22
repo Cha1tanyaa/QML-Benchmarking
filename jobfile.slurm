@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=   # Jobname
+#SBATCH --job-name=qml-benchmarking   # Jobname
 ##SBATCH --partition=gpu                 # Partition for GPU jobs
 #SBATCH --gres=gpu:0                    # Amount of GPUs
 #SBATCH --cpus-per-task=32              # Amount of CPU cores

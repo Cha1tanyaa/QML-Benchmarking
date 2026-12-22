@@ -55,7 +55,7 @@ def generate_stock_features_and_labels(ticker="AAPL", start="2010-01-01", end="2
 
     Returns:
         X (ndarray): Standardized feature array of shape (n_samples, n_features).
-        y (ndarray): Array of labels (-1 corresponds to a price decrease, +1 to a price increase).
+        y (ndarray): Closing price of the following day, the regression target.
     """
     df = yf.download(ticker, start=start, end=end, interval="1d")
     if df.empty:

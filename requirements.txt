@@ -6,6 +6,7 @@ xgboost==1.7.6
 optax==0.2.4
 PennyLane==0.41.1
 PennyLane_Lightning==0.41.1
+autoray==0.6.11
 jax==0.4.28
 jaxlib==0.4.28
 flax==0.10.4
@@ -20,4 +21,4 @@ torch==2.4.1
 torchvision==0.19.1
 sympy==1.14.0
 protobuf==6.31.1
-yfinacnce
+yfinance
