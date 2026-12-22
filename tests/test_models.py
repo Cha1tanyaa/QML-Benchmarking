@@ -12,10 +12,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import jax
+import jax.numpy as jnp
 import numpy as np
 import pytest
 
 from qml_benchmarks.models import XGBoost
+from qml_benchmarks.models.qlstm import QuantumLayer, circuit_over_batch
 
 
 @pytest.mark.parametrize("labels", [(-1, 1), (0, 1)])
@@ -27,3 +30,20 @@ def test_xgboost_predicts_in_the_original_labels(labels):
 
     assert set(model.predict(X)) == set(labels)
     assert model.score(X, y) > 0.95
+
+
+def test_quantum_circuit_matches_the_analytic_expectation():
+    rng = np.random.default_rng(0)
+    x, theta = rng.normal(size=(5, 3)), rng.normal(size=3)
+
+    np.testing.assert_allclose(circuit_over_batch(x, theta), np.cos(x + theta), atol=1e-10)
+
+
+def test_every_qubit_contributes_to_the_quantum_layer():
+    x = jnp.array(np.random.default_rng(0).normal(size=(5, 4)))
+    layer = QuantumLayer(hidden_dim=4)
+    params = layer.init(jax.random.PRNGKey(0), x)
+
+    gradient = jax.grad(lambda values: layer.apply(params, values).sum())(x)
+
+    assert (np.abs(gradient).max(axis=0) > 1e-6).all()

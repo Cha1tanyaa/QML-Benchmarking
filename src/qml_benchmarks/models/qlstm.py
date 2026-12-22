@@ -24,37 +24,32 @@ from qml_benchmarks.model_utils import train
 
 jax.config.update("jax_enable_x64", True)
 
+@qml.qnode(qml.device("default.qubit", wires=1), interface="jax")
+def single_qubit_circuit(x, theta):
+    """Encode one hidden feature, rotate it by a trainable angle and measure it."""
+    qml.RY(x, wires=0)
+    qml.RY(theta, wires=0)
+    return qml.expval(qml.PauliZ(0))
+
+
+# The layer has no entangling gates, so its qubits can be simulated one at a time.
+# This keeps the cost linear in the number of qubits instead of exponential.
+circuit_over_qubits = jax.vmap(single_qubit_circuit, in_axes=(0, 0))
+circuit_over_batch = jax.vmap(circuit_over_qubits, in_axes=(0, None))
+
+
 class QuantumLayer(nn.Module):
+    """Unentangled variational layer with one qubit per hidden feature.
+
+    The expectation value of each qubit is cos(x + theta).
+    """
     hidden_dim: int
-
-    def setup(self):
-        self.n_qubits = min(self.hidden_dim, 16)
-        self.dev = qml.device("default.qubit", wires=self.n_qubits)
-
-        @qml.qnode(self.dev, interface="jax", diff_method="best")
-        def quantum_circuit(inputs, weights):
-            """
-            Quantum circuit.
-            inputs: scaled hidden state from LSTM, shape (n_qubits,)
-            weights: trainable parameters for the quantum gates, shape (n_qubits,)
-            """
-            for i in range(self.n_qubits):
-                qml.RY(inputs[i], wires=i)
-                qml.RX(weights[i], wires=i)
-            return qml.expval(qml.PauliZ(0))
-
-        self.qc = quantum_circuit
-        self.vmap_qc = jax.vmap(self.qc, in_axes=(0, None), out_axes=0)
 
     @nn.compact
     def __call__(self, x):
         theta = self.param("theta", nn.initializers.normal(), (self.hidden_dim,))
-        scaled_x = x * jnp.pi
-        out = self.vmap_qc(scaled_x, theta)
-        out = jnp.asarray(out, dtype=x.dtype)
-        out = out[:, None]
-        out = nn.Dense(features=self.hidden_dim, kernel_init=nn.initializers.zeros)(out)
-        return out
+        out = circuit_over_batch(x, theta)
+        return nn.Dense(features=self.hidden_dim)(out)
 
 class QLSTMCell(nn.Module):
     hidden_size: int
@@ -83,7 +78,7 @@ def construct_qlstm(hidden_size, seq_length):
             return output
     return QLSTMModel()
 
-class QLSTM(BaseEstimator, RegressorMixin): #Quantum LSTM classifier
+class QLSTM(BaseEstimator, RegressorMixin): #Quantum LSTM regressor
     def __init__(
         self,
         hidden_size=128,
@@ -120,7 +115,6 @@ class QLSTM(BaseEstimator, RegressorMixin): #Quantum LSTM classifier
         return jax.random.PRNGKey(self.rng.integers(1000000))
 
     def initialize(self, n_features):
-        print(f"QLSTM.initialize called with hidden_size: {self.hidden_size}")
         self.qlstm = construct_qlstm(self.hidden_size, self.seq_length)
         self.forward = self.qlstm
         X0 = jnp.ones((1, self.seq_length, n_features))
@@ -178,7 +172,7 @@ class QLSTM(BaseEstimator, RegressorMixin): #Quantum LSTM classifier
         predictions = self.forward.apply(self.params_, X_jax)
         return np.array(predictions.squeeze(-1))
 
-    def transform(self, X):     
+    def transform(self, X):
         if X.ndim == 2:
             X = X[:, np.newaxis, :]
         nsamples, seq_length, n_features = X.shape

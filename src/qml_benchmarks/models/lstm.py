@@ -38,7 +38,7 @@ def construct_lstm(hidden_size, num_layers=1):
             return output
     return LSTMModel()
 
-class LSTM(BaseEstimator, RegressorMixin): #LSTM classifier
+class LSTM(BaseEstimator, RegressorMixin): #LSTM regressor
     def __init__(
         self,
         hidden_size=128,
