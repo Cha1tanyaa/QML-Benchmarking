@@ -39,8 +39,6 @@ class XGBoost(BaseEstimator, ClassifierMixin): #XGBoost classifier
         self.scaling = scaling
         self.model = None
         self.scaler = None
-        #self._label_mapping = None
-        #self._reverse_label_mapping = None
 
     def fit(self, X, y):
         self.scaler = StandardScaler()
@@ -50,9 +48,9 @@ class XGBoost(BaseEstimator, ClassifierMixin): #XGBoost classifier
         unique_classes = np.unique(y)
         if len(unique_classes) != 2:
             raise ValueError("XGBoostClassifier supports binary classification.")
-        if set(unique_classes) != {0, 1}:
-            mapping = {unique_classes[0]: 0, unique_classes[1]: 1}
-            y = np.array([mapping[val] for val in y])
+        # xgboost only accepts the labels 0 and 1, so keep the originals for predict
+        self.classes_ = unique_classes
+        y = np.searchsorted(self.classes_, y)
 
         self.model = xgb.XGBClassifier(
             max_depth=self.max_depth,
@@ -68,7 +66,7 @@ class XGBoost(BaseEstimator, ClassifierMixin): #XGBoost classifier
 
     def predict(self, X):
         X = self.transform(X)
-        return self.model.predict(X)
+        return self.classes_[self.model.predict(X)]
 
     def predict_proba(self, X):
         X = self.transform(X)
